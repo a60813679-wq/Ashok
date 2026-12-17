@@ -184,11 +184,11 @@ method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({message:text})
 });
-if(!res.ok)throw new Error("Server error");
+if(!res.ok)throw new Error("Server "+res.status);
 const data=await res.json();
 loading.textContent=data.reply||data.response||"No reply received";
 }catch(e){
-loading.textContent="Connection error. Check your Gemini backend.";
+loading.textContent="Error: "+e.message;
 }
 chat.scrollTop=chat.scrollHeight;
 }

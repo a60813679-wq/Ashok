@@ -5,7 +5,7 @@ from flask import Flask, send_from_directory, jsonify, request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
 
-API_KEY = "AQ.Ab8RN6LcBFd6l0F4xkiJxiU38QABqWpwtHKEGQtmFmrEWIgPiA"
+API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 
 @app.route("/")
